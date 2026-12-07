@@ -4,138 +4,138 @@ package stats;
 import java.util.Arrays;
 
 /**
- * A class that stores integer values and calculates
- * their maximum, minimum, total, and average.
+ * A class for storing integer values and calculating
+ * maximum, minimum, total, and average statistics.
  *
- * @author Your Name
+ * @author Roshan Rokaya
  */
 public class Stats {
 
-	// Encapsulated fields
-	private int[] numbers;
-	private int count;
+    // Step 1: Encapsulation
+    private int[] numbers;
+    private int count;
 
-	/**
-	 * Creates a Stats object with a specified capacity.
-	 *
-	 * @param capacity maximum number of values that can be stored
-	 */
-	public Stats(int capacity) {
-		numbers = new int[capacity];
-		count = 0;
-	}
+    /**
+     * Creates a Stats object with the specified capacity.
+     *
+     * @param capacity maximum number of values to store
+     */
+    public Stats(int capacity) {
+        numbers = new int[capacity];
+        count = 0;
+    }
 
-	/**
-	 * Adds a value to the statistics.
-	 *
-	 * @param value the integer value to add
-	 */
-	public void addValue(int value) {
-		numbers[count] = value;
-		count++;
-	}
+    /**
+     * Adds a value to the statistics.
+     *
+     * @param value the integer value to add
+     */
+    public void addValue(int value) {
+        numbers[count] = value;
+        count++;
+    }
 
-	/**
-	 * Gets the number of values added.
-	 *
-	 * @return the number of values currently stored
-	 */
-	public int getCount() {
-		return count;
-	}
+    /**
+     * Gets the number of values added.
+     *
+     * @return the number of values currently stored
+     */
+    public int getCount() {
+        return this.count;
+    }
 
-	/**
-	 * Finds the highest value.
-	 *
-	 * @return the maximum value
-	 * @throws IllegalStateException if no values have been added
-	 */
-	public int getMax() {
+    /**
+     * Finds the highest value.
+     *
+     * @return the maximum value
+     * @throws IllegalStateException if no values have been added
+     */
+    public int getMax() {
 
-		if (count == 0) {
-			throw new IllegalStateException(
-					"No values have been added"
-			);
-		}
+        if (count == 0) {
+            throw new IllegalStateException(
+                    "No values have been added"
+            );
+        }
 
-		int max = numbers[0];
+        int max = numbers[0];
 
-		for (int i = 1; i < count; i++) {
-			if (numbers[i] > max) {
-				max = numbers[i];
-			}
-		}
+        for (int i = 1; i < count; i++) {
+            if (numbers[i] > max) {
+                max = numbers[i];
+            }
+        }
 
-		return max;
-	}
+        return max;
+    }
 
-	/**
-	 * Finds the lowest value.
-	 *
-	 * @return the minimum value
-	 * @throws IllegalStateException if no values have been added
-	 */
-	public int getMin() {
+    /**
+     * Finds the lowest value.
+     *
+     * @return the minimum value
+     * @throws IllegalStateException if no values have been added
+     */
+    public int getMin() {
 
-		if (count == 0) {
-			throw new IllegalStateException(
-					"No values have been added"
-			);
-		}
+        if (count == 0) {
+            throw new IllegalStateException(
+                    "No values have been added"
+            );
+        }
 
-		int min = numbers[0];
+        int min = numbers[0];
 
-		for (int i = 1; i < count; i++) {
-			if (numbers[i] < min) {
-				min = numbers[i];
-			}
-		}
+        for (int i = 1; i < count; i++) {
+            if (numbers[i] < min) {
+                min = numbers[i];
+            }
+        }
 
-		return min;
-	}
+        return min;
+    }
 
-	/**
-	 * Calculates the sum of all added values.
-	 *
-	 * @return the total of all values
-	 */
-	public int getTotal() {
+    /**
+     * Calculates the sum of all added values.
+     *
+     * @return the total of all added values
+     */
+    public int getTotal() {
 
-		int total = 0;
+        int total = 0;
 
-		for (int i = 0; i < count; i++) {
-			total += numbers[i];
-		}
+        for (int i = 0; i < count; i++) {
+            total += numbers[i];
+        }
 
-		return total;
-	}
+        return total;
+    }
 
-	/**
-	 * Calculates the average of all added values.
-	 *
-	 * @return the average as a double
-	 * @throws IllegalStateException if no values have been added
-	 */
-	public double getAverage() {
+    /**
+     * Calculates the average of all added values.
+     *
+     * @return the average as a double
+     * @throws IllegalStateException if no values have been added
+     */
+    public double getAverage() {
 
-		if (count == 0) {
-			throw new IllegalStateException(
-					"No values have been added"
-			);
-		}
+        if (count == 0) {
+            throw new IllegalStateException(
+                    "No values have been added"
+            );
+        }
 
-		return (double) getTotal() / count;
-	}
+        return (double) getTotal() / count;
+    }
 
-	/**
-	 * Returns the added values as a string.
-	 *
-	 * @return a string containing all added values
-	 */
-	@Override
-	public String toString() {
-		return Arrays.toString(
-				Arrays.copyOf(numbers, count)
-		);
-	}
+    /**
+     * Returns the added values as a string.
+     *
+     * @return a string containing all added values
+     */
+    @Override
+    public String toString() {
+        return Arrays.toString(
+                Arrays.copyOf(numbers, count)
+        );
+    }
 }
