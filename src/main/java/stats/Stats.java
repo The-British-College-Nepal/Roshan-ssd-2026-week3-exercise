@@ -4,19 +4,19 @@ package stats;
 import java.util.Arrays;
 
 /**
- * Stores integer values and calculates their maximum, minimum,
- * total, and average.
+ * A class that stores integer values and calculates
+ * their maximum, minimum, total, and average.
  *
  * @author Your Name
  */
 public class Stats {
 
-	// Step 1.2: Encapsulate fields
+	// Encapsulated fields
 	private int[] numbers;
 	private int count;
 
 	/**
-	 * Creates a Stats object with the specified capacity.
+	 * Creates a Stats object with a specified capacity.
 	 *
 	 * @param capacity maximum number of values that can be stored
 	 */
@@ -36,16 +36,16 @@ public class Stats {
 	}
 
 	/**
-	 * Returns the number of values added.
+	 * Gets the number of values added.
 	 *
-	 * @return the current count of added values
+	 * @return the number of values currently stored
 	 */
 	public int getCount() {
 		return count;
 	}
 
 	/**
-	 * Returns the highest value added.
+	 * Finds the highest value.
 	 *
 	 * @return the maximum value
 	 * @throws IllegalStateException if no values have been added
@@ -70,7 +70,7 @@ public class Stats {
 	}
 
 	/**
-	 * Returns the lowest value added.
+	 * Finds the lowest value.
 	 *
 	 * @return the minimum value
 	 * @throws IllegalStateException if no values have been added
@@ -97,7 +97,7 @@ public class Stats {
 	/**
 	 * Calculates the sum of all added values.
 	 *
-	 * @return the total of all added values
+	 * @return the total of all values
 	 */
 	public int getTotal() {
 
@@ -127,6 +127,11 @@ public class Stats {
 		return (double) getTotal() / count;
 	}
 
+	/**
+	 * Returns the added values as a string.
+	 *
+	 * @return a string containing all added values
+	 */
 	@Override
 	public String toString() {
 		return Arrays.toString(
