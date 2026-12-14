@@ -11,7 +11,6 @@ import java.util.Arrays;
  */
 public class Stats {
 
-    // Step 1: Encapsulation
     private int[] numbers;
     private int count;
 
@@ -19,8 +18,15 @@ public class Stats {
      * Creates a Stats object with the specified capacity.
      *
      * @param capacity maximum number of values to store
+     * @throws IllegalArgumentException if capacity is negative
      */
     public Stats(int capacity) {
+        if (capacity < 0) {
+            throw new IllegalArgumentException(
+                    "Capacity cannot be negative"
+            );
+        }
+
         numbers = new int[capacity];
         count = 0;
     }
@@ -29,8 +35,15 @@ public class Stats {
      * Adds a value to the statistics.
      *
      * @param value the integer value to add
+     * @throws IllegalStateException if the array is full
      */
     public void addValue(int value) {
+        if (count >= numbers.length) {
+            throw new IllegalStateException(
+                    "Statistics capacity is full"
+            );
+        }
+
         numbers[count] = value;
         count++;
     }
@@ -51,7 +64,6 @@ public class Stats {
      * @throws IllegalStateException if no values have been added
      */
     public int getMax() {
-
         if (count == 0) {
             throw new IllegalStateException(
                     "No values have been added"
@@ -76,7 +88,6 @@ public class Stats {
      * @throws IllegalStateException if no values have been added
      */
     public int getMin() {
-
         if (count == 0) {
             throw new IllegalStateException(
                     "No values have been added"
@@ -100,7 +111,6 @@ public class Stats {
      * @return the total of all added values
      */
     public int getTotal() {
-
         int total = 0;
 
         for (int i = 0; i < count; i++) {
@@ -117,7 +127,6 @@ public class Stats {
      * @throws IllegalStateException if no values have been added
      */
     public double getAverage() {
-
         if (count == 0) {
             throw new IllegalStateException(
                     "No values have been added"
