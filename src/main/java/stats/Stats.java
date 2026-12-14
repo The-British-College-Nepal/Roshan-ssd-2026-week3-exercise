@@ -4,8 +4,7 @@ package stats;
 import java.util.Arrays;
 
 /**
- * A class for storing integer values and calculating
- * maximum, minimum, total, and average statistics.
+ * Calculates statistical metrics from a collection of integer values.
  *
  * @author Roshan Rokaya
  */
@@ -17,13 +16,12 @@ public class Stats {
     /**
      * Creates a Stats object with the specified capacity.
      *
-     * @param capacity maximum number of values to store
-     * @throws IllegalArgumentException if capacity is negative
+     * @param capacity maximum number of values that can be stored
      */
     public Stats(int capacity) {
         if (capacity < 0) {
             throw new IllegalArgumentException(
-                    "Capacity cannot be negative"
+                    "Capacity cannot be negative."
             );
         }
 
@@ -32,7 +30,7 @@ public class Stats {
     }
 
     /**
-     * Adds a value to the statistics.
+     * Adds an integer value to the collection.
      *
      * @param value the integer value to add
      * @throws IllegalStateException if the array is full
@@ -40,7 +38,7 @@ public class Stats {
     public void addValue(int value) {
         if (count >= numbers.length) {
             throw new IllegalStateException(
-                    "Statistics capacity is full"
+                    "Statistics capacity is full."
             );
         }
 
@@ -49,24 +47,24 @@ public class Stats {
     }
 
     /**
-     * Gets the number of values added.
+     * Returns the number of values added.
      *
-     * @return the number of values currently stored
+     * @return the actual number of values stored
      */
     public int getCount() {
         return this.count;
     }
 
     /**
-     * Finds the highest value.
+     * Finds the maximum value.
      *
-     * @return the maximum value
+     * @return the largest value
      * @throws IllegalStateException if no values have been added
      */
     public int getMax() {
         if (count == 0) {
             throw new IllegalStateException(
-                    "No values have been added"
+                    "No values have been added to calculate statistics."
             );
         }
 
@@ -82,15 +80,15 @@ public class Stats {
     }
 
     /**
-     * Finds the lowest value.
+     * Finds the minimum value.
      *
-     * @return the minimum value
+     * @return the smallest value
      * @throws IllegalStateException if no values have been added
      */
     public int getMin() {
         if (count == 0) {
             throw new IllegalStateException(
-                    "No values have been added"
+                    "No values have been added to calculate statistics."
             );
         }
 
@@ -106,9 +104,9 @@ public class Stats {
     }
 
     /**
-     * Calculates the sum of all added values.
+     * Calculates the total of all added values.
      *
-     * @return the total of all added values
+     * @return the sum of all stored values
      */
     public int getTotal() {
         int total = 0;
@@ -129,17 +127,17 @@ public class Stats {
     public double getAverage() {
         if (count == 0) {
             throw new IllegalStateException(
-                    "No values have been added"
+                    "No values have been added to calculate statistics."
             );
         }
 
-        return (double) getTotal() / count;
+        return getTotal() / (double) count;
     }
 
     /**
-     * Returns the added values as a string.
+     * Returns the stored values as a string.
      *
-     * @return a string containing all added values
+     * @return a string representation of the stored values
      */
     @Override
     public String toString() {
